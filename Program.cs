@@ -135,6 +135,16 @@ namespace Program
             }
         }
 
+        static bool EnsureActiveCharacter()
+        {
+            if (activeCharacter == null)
+            {
+                Console.WriteLine("Önce bir karakter seçmelisin! (Menü 6)");
+                Console.ReadKey();
+                return false;
+            }
+            return true;
+        }
 
 
         static void CreateCharacter()
@@ -245,17 +255,12 @@ namespace Program
         }
 
 
-
+        
         static void AddSkill()
         {
+            if (!EnsureActiveCharacter()) return;
             while (true)
             {
-                if (activeCharacter == null)
-                {
-                    Console.WriteLine("Önce bir karakter seçmelisin! (Menü 6)");
-                    Console.ReadKey();
-                    return;
-                }
                 Console.Write($"{activeCharacter.Name} karakterine eklenecek Skill Adı : ");
                 string name = Console.ReadLine();
 
@@ -359,12 +364,8 @@ namespace Program
         static void ShowActiveCharacter()
         {
             Console.Clear();
-            if (activeCharacter == null)
-            {
-                Console.WriteLine("henüz bir karakter seçilmedi(Önce bir karakter seçin");
-                Console.ReadKey();
-                return;
-            }
+            if (!EnsureActiveCharacter()) return;
+
             Console.WriteLine(" === AKTİF KARAKTER BİLGİLERİ === ");
             Console.WriteLine($"ID               : {activeCharacter.Id}");
             Console.WriteLine($"İsim             : {activeCharacter.Name}");
@@ -382,12 +383,8 @@ namespace Program
 
             static void AddXpToActiveCharacter()
             {
-                if (activeCharacter == null)
-                {
-                    Console.WriteLine("Önce bir karakter seçmelisin (Menü 6)");
-                    Console.ReadKey();
-                    return;
-                }
+                if (!EnsureActiveCharacter()) return;
+                
                 Console.Write("Kaç XP eklemek istiyorsun? : ");
                 if (!int.TryParse(Console.ReadLine(), out int xp) || xp <= 0)
                 {
@@ -505,12 +502,7 @@ namespace Program
             
             static void UpgradeSkill()
             {
-                if (activeCharacter == null)
-                {
-                    Console.WriteLine("Önce bir karakter seçmelisin(menü 6)");
-                    Console.ReadKey();
-                    return;
-                }
+                if (!EnsureActiveCharacter()) return;
 
                 if(activeCharacter.Skills.Count == 0 )
                 {
@@ -551,12 +543,7 @@ namespace Program
 
             static void RemoveSkill()
             {
-                if (activeCharacter == null)
-                {
-                    Console.WriteLine("Önce bir karakter seçmelisin (menü 6)");
-                    Console.ReadKey();
-                    return;
-                }
+                if (!EnsureActiveCharacter()) return;
 
                 if (activeCharacter.Skills.Count == 0)
                 {
@@ -593,12 +580,7 @@ namespace Program
 
             static void AddQuestToActive()
             {
-                if (activeCharacter == null)
-                {
-                    Console.WriteLine("Önce bir karakter seçmelisin (menü 6)");
-                    Console.ReadKey();
-                    return;
-                }
+                if (!EnsureActiveCharacter()) return;
 
                 Console.Clear();
                 Console.WriteLine("Varolan Questler");
@@ -631,12 +613,7 @@ namespace Program
 
             static void ListQuest()
             {
-                if (activeCharacter == null)
-                {
-                    Console.WriteLine("Önce Bir karakter seçin (menü 6)");
-                    Console.ReadKey();
-                    return;
-                }
+                if (!EnsureActiveCharacter()) return;
 
                 Console.Clear();
                 Console.WriteLine($"{activeCharacter.Name} Quest Listesi");
@@ -662,12 +639,7 @@ namespace Program
 
             static void CompleteQuest()
             {
-                if (activeCharacter == null)
-                {
-                    Console.WriteLine("Önce bir karakter seçmelisin (menü 6)");
-                    Console.ReadKey();
-                    return;
-                }
+                if (!EnsureActiveCharacter()) return;
 
                 if (activeCharacter.Quests.Count == 0)
                 {
