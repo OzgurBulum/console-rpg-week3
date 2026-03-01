@@ -1,0 +1,14 @@
+/Users/ozgur/Desktop/Oyun/bin/Debug/net10.0/Oyun
+/Users/ozgur/Desktop/Oyun/bin/Debug/net10.0/Oyun.deps.json
+/Users/ozgur/Desktop/Oyun/bin/Debug/net10.0/Oyun.runtimeconfig.json
+/Users/ozgur/Desktop/Oyun/bin/Debug/net10.0/Oyun.dll
+/Users/ozgur/Desktop/Oyun/bin/Debug/net10.0/Oyun.pdb
+/Users/ozgur/Desktop/Oyun/obj/Debug/net10.0/Oyun.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ozgur/Desktop/Oyun/obj/Debug/net10.0/Oyun.AssemblyInfoInputs.cache
+/Users/ozgur/Desktop/Oyun/obj/Debug/net10.0/Oyun.AssemblyInfo.cs
+/Users/ozgur/Desktop/Oyun/obj/Debug/net10.0/Oyun.csproj.CoreCompileInputs.cache
+/Users/ozgur/Desktop/Oyun/obj/Debug/net10.0/Oyun.dll
+/Users/ozgur/Desktop/Oyun/obj/Debug/net10.0/refint/Oyun.dll
+/Users/ozgur/Desktop/Oyun/obj/Debug/net10.0/Oyun.pdb
+/Users/ozgur/Desktop/Oyun/obj/Debug/net10.0/Oyun.genruntimeconfig.cache
+/Users/ozgur/Desktop/Oyun/obj/Debug/net10.0/ref/Oyun.dll
