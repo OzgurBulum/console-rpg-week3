@@ -466,38 +466,55 @@ namespace Program
 
             static void LoadCharacters()
             {
-                if (!File.Exists(filepath))
+                try
                 {
+                    if (!File.Exists(filepath))
+                    {
+                        characters = new List<Character>();
+                        nextId = 1;
+                        return;
+                    }
+
+                    var json = File.ReadAllText(filepath);
+
+                    // JSON boş mu kontrol et
+                    if (string.IsNullOrWhiteSpace(json))
+                    {
+                        characters = new List<Character>();
+                        nextId = 1;
+                        return;
+                    }
+
+                    characters = JsonSerializer.Deserialize<List<Character>>(json);
+
+                    if (characters == null)
+                        characters = new List<Character>();
+
+                    // Her karakterin listeleri null olabilir (en kritik!)
+                    foreach (var c in characters)
+                    {
+                        if (c.Skills == null)
+                            c.Skills = new List<Skill>();
+                        if (c.Quests == null)
+                            c.Quests = new List<Quest>();
+                        if (c.Level <= 0)
+                            c.Level = 1;
+                        if (c.Xp < 0)
+                            c.Xp = 0;
+                    }
+
+                    // nextId'yi doğru hesapla (ID çakışmasını bitirir)
+                    if (characters.Count > 0)
+                        nextId = characters.Max(x => x.Id) + 1;
+                    else
+                        nextId = 1;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Uyarı: Kayıt dosyası okunamadı ({ex.Message}). Boş liste ile başlatılıyor.");
                     characters = new List<Character>();
                     nextId = 1;
-                    return;
                 }
-
-                var json = File.ReadAllText(filepath);
-
-                characters = JsonSerializer.Deserialize<List<Character>>(json);
-
-                if (characters == null)
-                    characters = new List<Character>();
-
-                
-                foreach (var c in characters)
-                {
-                    if (c.Skills == null)
-                        c.Skills = new List<Skill>();
-                    if (c.Quests == null)
-                        c.Quests = new List<Quest>();
-                    if (c.Level <= 0)
-                        c.Level = 1; 
-                    if (c.Xp < 0)
-                        c.Xp = 0;
-                }
-
-                
-                if (characters.Count > 0)
-                    nextId = characters.Max(x => x.Id) + 1;
-                else
-                    nextId = 1;
             }
             
             static void UpgradeSkill()
